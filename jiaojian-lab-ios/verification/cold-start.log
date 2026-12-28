@@ -1,0 +1,13 @@
+# Cold-start reproducibility
+uname=MINGW64_NT-10.0-26300
+python=Python 3.11.9
+---- host verifier run a (fresh mock process, fresh client stores) ----
+VERIFIER_OK 12/12 client=clients.ref_client
+---- host verifier run b (fresh mock process, fresh client stores) ----
+VERIFIER_OK 12/12 client=clients.ref_client
+HOST_REPRO_DIGEST_A=cac50290c0cc1c15a016d271e7062cfcfc775812dd919c0fd6733fb226161764
+HOST_REPRO_DIGEST_B=cac50290c0cc1c15a016d271e7062cfcfc775812dd919c0fd6733fb226161764
+REPRODUCIBLE_HOST=YES
+MACOS_REQUIRED_FOR_XCODE=1
+XCODE_COLD_START=NOT_RUN_ON_THIS_HOST
+REPRODUCIBLE=NOT_RUN_ON_THIS_HOST

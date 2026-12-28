@@ -1,0 +1,6 @@
+GEN_SEED_OK seed=13282 pickups=64 sites=4 technicians=3 tubes=113 sha256=c516456895ad4a061d5900b5500b96b8ea17830c749d7645d8a9fdf8d1bdd5be out=verification/tmp-seed-a.json
+GEN_SEED_OK seed=13282 pickups=64 sites=4 technicians=3 tubes=113 sha256=c516456895ad4a061d5900b5500b96b8ea17830c749d7645d8a9fdf8d1bdd5be out=verification/tmp-seed-b.json
+SEED_TWICE_IDENTICAL
+SEED_MATCHES_CHECKED_IN
+BUNDLED_SEED_MATCHES
+SEED_SHA256=c516456895ad4a061d5900b5500b96b8ea17830c749d7645d8a9fdf8d1bdd5be

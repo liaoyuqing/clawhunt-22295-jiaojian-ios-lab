@@ -1,0 +1,763 @@
+diff --git a/JiaoJianApp/AppModel.swift b/JiaoJianApp/AppModel.swift
+index bb06dc9..c44fa01 100644
+--- a/JiaoJianApp/AppModel.swift
++++ b/JiaoJianApp/AppModel.swift
+@@ -1,8 +1,6 @@
+ import Foundation
+ import SwiftUI
+ 
+-/// r0 prototype view model: same public surface as the finished app, but
+-/// backed by the bundled seed file and in-memory drafts only.
+ @MainActor
+ public final class AppModel: ObservableObject {
+     @Published public var visible: [Pickup] = []
+@@ -26,13 +24,19 @@ public final class AppModel: ObservableObject {
+     private let coordinator: HandoverCoordinator
+ 
+     public init(baseURL: URL, bootstrapRefreshCode: String) {
+-        _ = baseURL
+-        _ = bootstrapRefreshCode
+-        let repository = PickupRepository()
+-        let drafts = DraftStore(fileURL: URL(fileURLWithPath: "/dev/null"))
+-        self.repository = repository
+-        self.drafts = drafts
+-        self.coordinator = HandoverCoordinator(drafts: drafts)
++        let api = APIClient(baseURL: baseURL)
++        let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
++            ?? FileManager.default.temporaryDirectory
++        let folder = support.appendingPathComponent("JiaoJianLab", isDirectory: true)
++        let refreshStore = RefreshCodeStore(fileURL: folder.appendingPathComponent("refresh-code.txt"))
++        let session = SessionActor(api: api, refreshCodeStore: refreshStore,
++                                   bootstrapRefreshCode: bootstrapRefreshCode)
++        let authorized = AuthorizedClient(api: api, session: session)
++        let pageCache = PageCacheStore(fileURL: folder.appendingPathComponent("page-cache.json"))
++        self.repository = PickupRepository(api: api, authorized: authorized, pageCache: pageCache)
++        let draftStore = DraftStore(fileURL: folder.appendingPathComponent("drafts.json"))
++        self.drafts = draftStore
++        self.coordinator = HandoverCoordinator(api: api, authorized: authorized, drafts: draftStore)
+     }
+ 
+     public func loadList() {
+@@ -67,7 +71,10 @@ public final class AppModel: ObservableObject {
+                 self.scanMessage = nil
+             } catch {
+                 self.selected = pickup
+-                self.banner = "详情加载失败：" + error.localizedDescription
++                let local = await self.drafts.draft(for: pickup.id)
++                self.draft = local
++                self.receipt = local?.receipt
++                self.banner = "详情加载失败（可能离线）：" + error.localizedDescription
+             }
+         }
+     }
+@@ -106,7 +113,12 @@ public final class AppModel: ObservableObject {
+     }
+ 
+     public var canSubmit: Bool {
+-        selected != nil
++        guard let pickup = selected, let draft else { return false }
++        if draft.receipt != nil { return false }
++        if pickup.isReadOnly {
++            return draft.idempotencyKey != nil && !draft.scanned.isEmpty
++        }
++        return DraftStore.blockReason(pickup: pickup, draft: draft) == nil
+     }
+ 
+     public func submit() {
+@@ -122,11 +134,12 @@ public final class AppModel: ObservableObject {
+             switch outcome {
+             case .created(let receipt), .replayed(let receipt), .already(let receipt):
+                 self.receipt = receipt
+-                self.banner = "本地回执已生成（未提交接口）：" + receipt.receiptID
++                self.banner = "交接成功：" + receipt.receiptID
+             case .blocked(let reason):
+                 self.banner = "暂不能提交：" + reason
+             case .conflict(let current):
+                 self.selected = current
++                self.banner = "服务端已更新（版本 " + String(current.version) + "），草稿已保留"
+             case .failed(let message):
+                 self.banner = "提交未完成：" + message
+             }
+@@ -138,11 +151,19 @@ public final class AppModel: ObservableObject {
+         Task { [weak self] in
+             guard let self else { return }
+             let outcome = await self.coordinator.patchNote(pickupID: pickup.id, pickup: pickup)
++            let updated = await self.drafts.draft(for: pickup.id)
++            self.draft = updated
+             switch outcome {
+             case .ok(let fresh):
+                 self.selected = fresh
++                self.banner = "备注已保存（版本 " + String(fresh.version) + "）"
+             case .conflict(let current):
+                 self.selected = current
++                let localNote = updated?.note ?? ""
++                let serverNote = current.note.isEmpty ? "（空）" : current.note
++                self.conflictMessage = "服务端备注：" + serverNote + "；本地草稿：" + localNote
++                    + "。已保留本地草稿，可直接再次保存。"
++                self.showConflict = true
+             case .failed(let message):
+                 self.banner = "保存失败：" + message
+             }
+diff --git a/JiaoJianKit/Sources/JiaoJianKit/APIClient.swift b/JiaoJianKit/Sources/JiaoJianKit/APIClient.swift
+index fdd3f1c..2b1ac97 100644
+--- a/JiaoJianKit/Sources/JiaoJianKit/APIClient.swift
++++ b/JiaoJianKit/Sources/JiaoJianKit/APIClient.swift
+@@ -1,6 +1,122 @@
+ import Foundation
+ 
+-// r0 prototype: no networking. The list reads the bundled seeds.json.
+-enum PrototypeNetworking {
+-    static let note = "r0: API client not wired yet"
++public struct HTTPResult: Sendable {
++    public let status: Int
++    public let data: Data
++    public let headers: [String: String]
++
++    public func header(_ name: String) -> String? {
++        headers[name.lowercased()]
++    }
++}
++
++public enum APIError: Error, LocalizedError, Sendable {
++    case transport(String)
++    case invalidResponse
++    case refreshFailed(Int, String?)
++    case http(Int, String?)
++
++    public var errorDescription: String? {
++        switch self {
++        case .transport(let message): return "网络不可用：" + message
++        case .invalidResponse: return "无效的服务端响应"
++        case .refreshFailed(let status, let code): return "刷新令牌失败（" + String(status) + "）" + (code ?? "")
++        case .http(let status, let code): return "接口返回 " + String(status) + (code.map { " " + $0 } ?? "")
++        }
++    }
++}
++
++/// Thin URLSession wrapper. All request building lives here.
++public final class APIClient: @unchecked Sendable {
++    public let baseURL: URL
++    private let session: URLSession
++
++    public init(baseURL: URL, session: URLSession = .shared) {
++        self.baseURL = baseURL
++        self.session = session
++    }
++
++    public func send(_ request: URLRequest) async throws -> HTTPResult {
++        do {
++            let (data, response) = try await session.data(for: request)
++            guard let http = response as? HTTPURLResponse else { throw APIError.invalidResponse }
++            var headers: [String: String] = [:]
++            for (key, value) in http.allHeaderFields {
++                if let name = key as? String, let text = value as? String {
++                    headers[name.lowercased()] = text
++                }
++            }
++            return HTTPResult(status: http.statusCode, data: data, headers: headers)
++        } catch let error as APIError {
++            throw error
++        } catch {
++            throw APIError.transport(error.localizedDescription)
++        }
++    }
++
++    public func url(_ path: String, query: [String: String] = [:]) -> URL {
++        var components = URLComponents(url: baseURL.appendingPathComponent(path), resolvingAgainstBaseURL: false)
++        if !query.isEmpty {
++            components?.queryItems = query.keys.sorted().map { key in
++                URLQueryItem(name: key, value: query[key])
++            }
++        }
++        return components?.url ?? baseURL
++    }
++}
++
++public enum RetryPolicy {
++    /// Seconds to wait from Retry-After, clamped to [0, 30], else fallback.
++    public static func seconds(from result: HTTPResult, fallback: Double) -> Double {
++        guard let raw = result.header("Retry-After"), let value = Double(raw) else { return fallback }
++        return min(max(value, 0), 30)
++    }
++}
++
++/// Bearer-authenticated request layer with one retry after a token refresh.
++public actor AuthorizedClient {
++    private let api: APIClient
++    private let session: SessionActor
++
++    public init(api: APIClient, session: SessionActor) {
++        self.api = api
++        self.session = session
++    }
++
++    public func send(method: String, url: URL, headers: [String: String] = [:],
++                     body: Data? = nil, retryTransient: Bool = true,
++                     maxAttempts: Int = 4) async throws -> HTTPResult {
++        var token = try await session.accessToken()
++        var attempt = 0
++        while true {
++            attempt += 1
++            var request = URLRequest(url: url)
++            request.httpMethod = method
++            request.timeoutInterval = 15
++            request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
++            request.setValue("application/json", forHTTPHeaderField: "Accept")
++            for (key, value) in headers {
++                request.setValue(value, forHTTPHeaderField: key)
++            }
++            if let body {
++                request.httpBody = body
++                request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
++            }
++            let result = try await api.send(request)
++            if result.status == 401, attempt <= maxAttempts {
++                if let envelope = try? JSONDecoder().decode(ErrorEnvelope.self, from: result.data),
++                   let code = envelope.error, code.hasPrefix("token_") {
++                    token = try await session.accessToken(rejectedToken: token)
++                    continue
++                }
++            }
++            if retryTransient, result.status == 429 || result.status == 503, attempt < maxAttempts {
++                let fallback: Double = result.status == 429 ? 1.0 : 0.25
++                let seconds = RetryPolicy.seconds(from: result, fallback: fallback)
++                try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
++                continue
++            }
++            return result
++        }
++    }
+ }
+diff --git a/JiaoJianKit/Sources/JiaoJianKit/DraftStore.swift b/JiaoJianKit/Sources/JiaoJianKit/DraftStore.swift
+index e1e5fe1..aab2374 100644
+--- a/JiaoJianKit/Sources/JiaoJianKit/DraftStore.swift
++++ b/JiaoJianKit/Sources/JiaoJianKit/DraftStore.swift
+@@ -1,62 +1,110 @@
+ import Foundation
+ 
+-/// r0 prototype: drafts live in memory only. Scans are appended without
+-/// deduplication, nothing blocks submit, and nothing survives a relaunch.
+-actor DraftStore {
+-    private var drafts: [String: PickupDraft] = [:]
++/// Per-pickup drafts persisted as JSON in Application Support. Every mutation
++/// is written atomically so a killed process still resumes from disk.
++public actor DraftStore {
++    private let fileURL: URL
++    private var drafts: [String: PickupDraft]
++    private let decoder = JSONDecoder()
++    private let encoder = JSONEncoder()
+ 
+-    init(fileURL: URL) {
+-        _ = fileURL
++    public init(fileURL: URL) {
++        self.fileURL = fileURL
++        if let data = try? Data(contentsOf: fileURL),
++           let decoded = try? JSONDecoder().decode([String: PickupDraft].self, from: data) {
++            drafts = decoded
++        } else {
++            drafts = [:]
++        }
+     }
+ 
+-    func draft(for pickupID: String) -> PickupDraft? {
++    private func persist() {
++        try? FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(),
++                                                 withIntermediateDirectories: true)
++        if let data = try? encoder.encode(drafts) {
++            try? data.write(to: fileURL, options: .atomic)
++        }
++    }
++
++    public func draft(for pickupID: String) -> PickupDraft? {
+         drafts[pickupID]
+     }
+ 
+     @discardableResult
+-    func open(pickup: Pickup) -> PickupDraft {
+-        var draft = drafts[pickup.id] ?? PickupDraft.fresh(for: pickup)
+-        draft.baseVersion = pickup.version
++    public func open(pickup: Pickup) -> PickupDraft {
++        var draft: PickupDraft
++        if var existing = drafts[pickup.id] {
++            existing.baseVersion = pickup.version
++            if existing.expectedVersion == nil { existing.expectedVersion = pickup.version }
++            draft = existing
++        } else {
++            draft = PickupDraft.fresh(for: pickup)
++        }
+         drafts[pickup.id] = draft
++        persist()
+         return draft
+     }
+ 
+-    func applyScan(pickup: Pickup, tubeCode: String) -> ScanResult {
++    public func applyScan(pickup: Pickup, tubeCode: String) -> ScanResult {
+         guard var draft = drafts[pickup.id] else {
+             return ScanResult(accepted: false, outcome: .unknownPickup)
+         }
++        if pickup.isReadOnly {
++            return ScanResult(accepted: false, outcome: .readOnly)
++        }
+         let code = tubeCode.trimmingCharacters(in: .whitespacesAndNewlines)
+         guard !code.isEmpty else { return ScanResult(accepted: false, outcome: .duplicate) }
++        if draft.scanned.contains(code) {
++            return ScanResult(accepted: false, outcome: .duplicate)
++        }
+         draft.scanned.append(code)
+         let expected = Set(pickup.tubeCodes)
+-        if !expected.contains(code) {
++        let outcome: ScanOutcome
++        if expected.contains(code) {
++            outcome = .added
++        } else {
+             draft.reasons[code] = draft.reasons[code] ?? ""
++            outcome = .unexpected
+         }
+         drafts[pickup.id] = draft
+-        return ScanResult(accepted: true, outcome: expected.contains(code) ? .added : .unexpected)
++        persist()
++        return ScanResult(accepted: true, outcome: outcome)
+     }
+ 
+-    func setReason(pickup: Pickup, tubeCode: String, reason: String) {
+-        guard var draft = drafts[pickup.id] else { return }
++    public func setReason(pickup: Pickup, tubeCode: String, reason: String) {
++        guard var draft = drafts[pickup.id],
++              draft.scanned.contains(tubeCode),
++              !pickup.tubeCodes.contains(tubeCode) else { return }
+         draft.reasons[tubeCode] = reason
+         drafts[pickup.id] = draft
++        persist()
+     }
+ 
+-    func setNote(pickupID: String, note: String) {
++    public func setNote(pickupID: String, note: String) {
+         guard var draft = drafts[pickupID] else { return }
+         draft.note = note
+         drafts[pickupID] = draft
++        persist()
+     }
+ 
+-    func save(_ draft: PickupDraft, pickupID: String) {
++    public func save(_ draft: PickupDraft, pickupID: String) {
+         drafts[pickupID] = draft
++        persist()
+     }
+ 
+-    static func blockReason(pickup: Pickup, draft: PickupDraft) -> String? {
+-        nil
++    public static func blockReason(pickup: Pickup, draft: PickupDraft) -> String? {
++        let expected = Set(pickup.tubeCodes)
++        let scanned = Set(draft.scanned)
++        if !expected.subtracting(scanned).isEmpty { return "missing_tubes" }
++        for tube in scanned.subtracting(expected) {
++            let reason = (draft.reasons[tube] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
++            if reason.isEmpty { return "exception_reason_required" }
++        }
++        return nil
+     }
+ 
+-    func blockReason(for pickup: Pickup) -> String? {
+-        nil
++    public func blockReason(for pickup: Pickup) -> String? {
++        guard let draft = drafts[pickup.id] else { return "missing_tubes" }
++        return DraftStore.blockReason(pickup: pickup, draft: draft)
+     }
+ }
+diff --git a/JiaoJianKit/Sources/JiaoJianKit/HandoverCoordinator.swift b/JiaoJianKit/Sources/JiaoJianKit/HandoverCoordinator.swift
+index cde210c..cb93e99 100644
+--- a/JiaoJianKit/Sources/JiaoJianKit/HandoverCoordinator.swift
++++ b/JiaoJianKit/Sources/JiaoJianKit/HandoverCoordinator.swift
+@@ -1,31 +1,145 @@
+ import Foundation
+ 
+-/// r0 prototype: builds a local receipt string without calling any API.
+-actor HandoverCoordinator {
++/// Submission and note-edit orchestration. The idempotency key is generated
++/// and persisted before the first POST, then reused for every retry.
++public actor HandoverCoordinator {
++    private let api: APIClient
++    private let authorized: AuthorizedClient
+     private let drafts: DraftStore
+ 
+-    init(drafts: DraftStore) {
++    public init(api: APIClient, authorized: AuthorizedClient, drafts: DraftStore) {
++        self.api = api
++        self.authorized = authorized
+         self.drafts = drafts
+     }
+ 
+-    func submit(pickup: Pickup, maxAttempts: Int = 3) async -> SubmitOutcome {
+-        guard let draft = await drafts.draft(for: pickup.id) else {
++    public func submit(pickup: Pickup, maxAttempts: Int = 3) async -> SubmitOutcome {
++        guard var draft = await drafts.draft(for: pickup.id) else {
+             return .blocked("missing_tubes")
+         }
+-        let receipt = Receipt(receiptID: "LOCAL-0001",
+-                              pickupID: pickup.id,
+-                              tubeCodes: draft.scanned,
+-                              exceptions: [],
+-                              note: draft.note,
+-                              acceptedAt: "本地原型，未提交接口",
+-                              pickupVersion: pickup.version)
+-        var updated = draft
+-        updated.receipt = receipt
+-        await drafts.save(updated, pickupID: pickup.id)
+-        return .created(receipt)
++        if let receipt = draft.receipt {
++            return .already(receipt)
++        }
++        if let reason = DraftStore.blockReason(pickup: pickup, draft: draft) {
++            return .blocked(reason)
++        }
++        if pickup.isReadOnly && !(draft.idempotencyKey != nil && !draft.scanned.isEmpty) {
++            return .blocked("read_only")
++        }
++        if draft.idempotencyKey == nil {
++            draft.idempotencyKey = "jj-" + UUID().uuidString.lowercased()
++            draft.expectedVersion = draft.baseVersion
++            await drafts.save(draft, pickupID: pickup.id)
++        }
++        let key = draft.idempotencyKey ?? ""
++        let body = HandoverRequest(pickupID: pickup.id,
++                                   tubeCodes: draft.scanned.sorted(),
++                                   exceptions: exceptions(for: pickup, draft: draft),
++                                   note: draft.note,
++                                   expectedVersion: draft.expectedVersion)
++        guard let bodyData = try? JSONEncoder().encode(body) else {
++            return .failed(message: "encode_failed")
++        }
++        let url = api.url("v1/handovers")
++        var lastStatus: Int?
++        for attempt in 0..<maxAttempts {
++            do {
++                let result = try await authorized.send(method: "POST", url: url,
++                                                       headers: ["Idempotency-Key": key],
++                                                       body: bodyData, retryTransient: false)
++                lastStatus = result.status
++                switch result.status {
++                case 200, 201:
++                    if let envelope = try? JSONDecoder().decode(HandoverEnvelope.self, from: result.data) {
++                        var updated = draft
++                        updated.receipt = envelope.receipt
++                        await drafts.save(updated, pickupID: pickup.id)
++                        return result.status == 201 ? .created(envelope.receipt) : .replayed(envelope.receipt)
++                    }
++                    return .failed(message: "bad_receipt_payload")
++                case 412:
++                    if let envelope = try? JSONDecoder().decode(ErrorEnvelope.self, from: result.data),
++                       let current = envelope.current {
++                        var updated = draft
++                        updated.baseVersion = current.version
++                        updated.expectedVersion = current.version
++                        await drafts.save(updated, pickupID: pickup.id)
++                        return .conflict(current)
++                    }
++                    return .failed(message: "precondition_failed")
++                case 429, 503:
++                    let fallback: Double = result.status == 429 ? 1.0 : 0.25
++                    let seconds = RetryPolicy.seconds(from: result, fallback: fallback)
++                    if attempt < maxAttempts - 1 {
++                        try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
++                    }
++                case 422:
++                    return .blocked("server_validation")
++                case 409:
++                    if let envelope = try? JSONDecoder().decode(ErrorEnvelope.self, from: result.data),
++                       let current = envelope.current {
++                        var updated = draft
++                        updated.baseVersion = current.version
++                        updated.expectedVersion = current.version
++                        await drafts.save(updated, pickupID: pickup.id)
++                        return .conflict(current)
++                    }
++                    return .failed(message: "conflict")
++                default:
++                    return .failed(message: "http_" + String(result.status))
++                }
++            } catch {
++                lastStatus = nil
++                if attempt < maxAttempts - 1 {
++                    try? await Task.sleep(nanoseconds: 50_000_000)
++                }
++            }
++        }
++        return .failed(message: "retries_exhausted_status_" + (lastStatus.map { String($0) } ?? "none"))
+     }
+ 
+-    func patchNote(pickupID: String, pickup: Pickup) async -> PatchOutcome {
+-        .failed(message: "r0 原型没有备注接口")
++    public func patchNote(pickupID: String, pickup: Pickup) async -> PatchOutcome {
++        guard var draft = await drafts.draft(for: pickupID) else {
++            return .failed(message: "no_draft")
++        }
++        guard let body = try? JSONEncoder().encode(PatchRequest(note: draft.note)) else {
++            return .failed(message: "encode_failed")
++        }
++        let ifMatch = "\"" + String(draft.baseVersion) + "\""
++        let url = api.url("v1/pickups/" + pickupID)
++        do {
++            let result = try await authorized.send(method: "PATCH", url: url,
++                                                   headers: ["If-Match": ifMatch],
++                                                   body: body, retryTransient: false)
++            if result.status == 200,
++               let envelope = try? JSONDecoder().decode(PickupEnvelope.self, from: result.data) {
++                draft.baseVersion = envelope.pickup.version
++                await drafts.save(draft, pickupID: pickupID)
++                return .ok(envelope.pickup)
++            }
++            if result.status == 412,
++               let envelope = try? JSONDecoder().decode(ErrorEnvelope.self, from: result.data),
++               let current = envelope.current {
++                draft.baseVersion = current.version
++                // Keep the local note: only the known version moves forward.
++                await drafts.save(draft, pickupID: pickupID)
++                return .conflict(current)
++            }
++            return .failed(message: "http_" + String(result.status))
++        } catch {
++            return .failed(message: error.localizedDescription)
++        }
++    }
++
++    private func exceptions(for pickup: Pickup, draft: PickupDraft) -> [HandoverException] {
++        let expected = Set(pickup.tubeCodes)
++        return draft.scanned.sorted().compactMap { code -> HandoverException? in
++            guard !expected.contains(code),
++                  let reason = draft.reasons[code],
++                  !reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
++                return nil
++            }
++            return HandoverException(tubeCode: code, reason: reason)
++        }
+     }
+ }
+diff --git a/JiaoJianKit/Sources/JiaoJianKit/PickupRepository.swift b/JiaoJianKit/Sources/JiaoJianKit/PickupRepository.swift
+index 8f61b70..4b0c932 100644
+--- a/JiaoJianKit/Sources/JiaoJianKit/PickupRepository.swift
++++ b/JiaoJianKit/Sources/JiaoJianKit/PickupRepository.swift
+@@ -1,47 +1,106 @@
+ import Foundation
+ 
+-struct SeedDocument: Decodable {
+-    let pickups: [Pickup]
++public struct CachedPage: Codable, Sendable {
++    public let etag: String?
++    public let payload: PickupListResponse
+ }
+ 
+-enum ProtoError: Error {
+-    case notFound
++/// Disk-backed ETag + body cache keyed by the full request URL.
++public final class PageCacheStore: @unchecked Sendable {
++    private let fileURL: URL
++    private var cache: [String: CachedPage]
++
++    public init(fileURL: URL) {
++        self.fileURL = fileURL
++        if let data = try? Data(contentsOf: fileURL),
++           let decoded = try? JSONDecoder().decode([String: CachedPage].self, from: data) {
++            cache = decoded
++        } else {
++            cache = [:]
++        }
++    }
++
++    public func page(for url: String) -> CachedPage? {
++        cache[url]
++    }
++
++    public func store(_ page: CachedPage, for url: String) {
++        cache[url] = page
++        try? FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(),
++                                                 withIntermediateDirectories: true)
++        if let data = try? JSONEncoder().encode(cache) {
++            try? data.write(to: fileURL, options: .atomic)
++        }
++    }
+ }
+ 
+-/// r0 prototype: reads the bundled seeds.json and shows only the first 8 rows.
+-/// No cursor, no ETag, no server, no generation guard.
+-actor PickupRepository {
++/// Owns list state. Generation guard drops late responses from older queries;
++/// cursor pagination merges by pickup id; ETag/304 uses the page cache.
++public actor PickupRepository {
++    private let api: APIClient
++    private let authorized: AuthorizedClient
++    private let cache: PageCacheStore
+     private let decoder = JSONDecoder()
+-    private var all: [Pickup] = []
++    private var generation = 0
++    private var visible: [Pickup] = []
+ 
+-    init() {
+-        load()
++    public init(api: APIClient, authorized: AuthorizedClient, pageCache: PageCacheStore) {
++        self.api = api
++        self.authorized = authorized
++        self.cache = pageCache
+     }
+ 
+-    private func load() {
+-        if let url = Bundle.main.url(forResource: "seeds", withExtension: "json"),
+-           let data = try? Data(contentsOf: url),
+-           let document = try? decoder.decode(SeedDocument.self, from: data) {
+-            all = document.pickups
++    public func list(site: String?, query: String?) async throws -> [Pickup] {
++        generation += 1
++        let myGeneration = generation
++        var merged: [String: Pickup] = [:]
++        var cursor: String?
++        var pageCount = 0
++        repeat {
++            var params: [String: String] = [:]
++            if let site, !site.isEmpty { params["site"] = site }
++            if let query, !query.isEmpty { params["q"] = query }
++            if let cursor { params["cursor"] = cursor }
++            let url = api.url("v1/pickups", query: params)
++            let key = url.absoluteString
++            let cached = cache.page(for: key)
++            var headers: [String: String] = [:]
++            if let etag = cached?.etag { headers["If-None-Match"] = etag }
++            let result = try await authorized.send(method: "GET", url: url, headers: headers)
++            let payload: PickupListResponse
++            if result.status == 304, let cached {
++                payload = cached.payload
++            } else if result.status == 200 {
++                payload = try decoder.decode(PickupListResponse.self, from: result.data)
++                cache.store(CachedPage(etag: result.header("ETag"), payload: payload), for: key)
++            } else {
++                let code = (try? decoder.decode(ErrorEnvelope.self, from: result.data))?.error
++                throw APIError.http(result.status, code)
++            }
++            for item in payload.items {
++                merged[item.id] = item
++            }
++            cursor = payload.nextCursor
++            pageCount += 1
++            if pageCount > 1000 { break }
++        } while cursor != nil
++        let rows = merged.values.sorted { $0.id < $1.id }
++        if myGeneration == generation {
++            visible = rows
+         }
++        return rows
+     }
+ 
+-    func list(site: String?, query: String?) async throws -> [Pickup] {
+-        let needle = (query ?? "").lowercased()
+-        let filtered = all.filter { pickup in
+-            let siteMatch = site == nil || pickup.siteID == site
+-            let queryMatch = needle.isEmpty
+-                || pickup.id.lowercased().contains(needle)
+-                || pickup.requesterCode.lowercased().contains(needle)
+-            return siteMatch && queryMatch
++    public func detail(id: String) async throws -> Pickup {
++        let result = try await authorized.send(method: "GET", url: api.url("v1/pickups/" + id))
++        guard result.status == 200 else {
++            let code = (try? decoder.decode(ErrorEnvelope.self, from: result.data))?.error
++            throw APIError.http(result.status, code)
+         }
+-        return Array(filtered.prefix(8))
++        return try decoder.decode(PickupEnvelope.self, from: result.data).pickup
+     }
+ 
+-    func detail(id: String) async throws -> Pickup {
+-        guard let found = all.first(where: { $0.id == id }) else { throw ProtoError.notFound }
+-        return found
++    public func currentVisible() -> [Pickup] {
++        visible
+     }
+-
+-    func currentVisible() -> [Pickup] { all }
+ }
+diff --git a/JiaoJianKit/Sources/JiaoJianKit/SessionActor.swift b/JiaoJianKit/Sources/JiaoJianKit/SessionActor.swift
+index 516dae5..9c3ae50 100644
+--- a/JiaoJianKit/Sources/JiaoJianKit/SessionActor.swift
++++ b/JiaoJianKit/Sources/JiaoJianKit/SessionActor.swift
+@@ -1,5 +1,82 @@
+ import Foundation
+ 
+-// r0 prototype: access tokens and refresh codes are not used yet.
+-actor SessionActor {
++/// Persists the rotated refresh code before the new token is ever used.
++public final class RefreshCodeStore: @unchecked Sendable {
++    private let fileURL: URL
++
++    public init(fileURL: URL) {
++        self.fileURL = fileURL
++    }
++
++    public func load() -> String? {
++        guard let text = try? String(contentsOf: fileURL, encoding: .utf8) else { return nil }
++        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
++        return trimmed.isEmpty ? nil : trimmed
++    }
++
++    public func save(_ code: String) {
++        try? FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(),
++                                                 withIntermediateDirectories: true)
++        if let data = code.data(using: .utf8) {
++            try? data.write(to: fileURL, options: .atomic)
++        }
++    }
++}
++
++/// Single-flight access-token actor. One refresh at a time; a waiting caller
++/// joins the in-flight task. `rejectedToken` lets a 401 retry reuse a token
++/// another caller already refreshed instead of rotating again.
++public actor SessionActor {
++    private let api: APIClient
++    private let codeStore: RefreshCodeStore
++    private let bootstrapCode: String
++    private var token: String?
++    private var expiry: Date = .distantPast
++    private var inFlight: Task<String, Error>?
++
++    public init(api: APIClient, refreshCodeStore: RefreshCodeStore, bootstrapRefreshCode: String) {
++        self.api = api
++        self.codeStore = refreshCodeStore
++        self.bootstrapCode = bootstrapRefreshCode
++    }
++
++    public func accessToken(rejectedToken: String? = nil) async throws -> String {
++        if let token, Date() < expiry.addingTimeInterval(-0.2),
++           rejectedToken == nil || token != rejectedToken {
++            return token
++        }
++        if let inFlight {
++            return try await inFlight.value
++        }
++        let task = Task { try await self.performRefresh() }
++        inFlight = task
++        do {
++            let value = try await task.value
++            inFlight = nil
++            return value
++        } catch {
++            inFlight = nil
++            throw error
++        }
++    }
++
++    private func performRefresh() async throws -> String {
++        let code = codeStore.load() ?? bootstrapCode
++        var request = URLRequest(url: api.url("v1/session/refresh"))
++        request.httpMethod = "POST"
++        request.timeoutInterval = 15
++        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
++        request.httpBody = try JSONEncoder().encode(["refresh_code": code])
++        let result = try await api.send(request)
++        guard result.status == 200 else {
++            let envelope = try? JSONDecoder().decode(ErrorEnvelope.self, from: result.data)
++            throw APIError.refreshFailed(result.status, envelope?.error)
++        }
++        let response = try JSONDecoder().decode(RefreshResponse.self, from: result.data)
++        // Persist the rotated refresh code before exposing the new token.
++        codeStore.save(response.refreshCode)
++        token = response.token
++        expiry = Date().addingTimeInterval(Double(response.expiresInMs) / 1000.0)
++        return response.token
++    }
+ }

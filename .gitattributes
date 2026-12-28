@@ -1,0 +1,7 @@
+# Keep text files byte-identical on every OS so PROVENANCE hashes and the
+# deterministic seed remain stable when the repository is cloned on Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary

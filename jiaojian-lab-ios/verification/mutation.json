@@ -1,0 +1,99 @@
+{
+  "summary": "MUTANTS_KILLED",
+  "killed": 8,
+  "total": 8,
+  "mutants": [
+    {
+      "mutant": "m_first_page_only",
+      "description": "only fetches the first page; ignores cursor",
+      "killed": true,
+      "failing_scenarios": [
+        "s02_pagination_cursor_snapshot",
+        "s03_etag_revalidation",
+        "s04_search_generation_guard",
+        "s05_token_single_flight",
+        "s11_unknown_enum_forward_compat",
+        "s12_server_change_not_hardcoded"
+      ],
+      "passed": 6,
+      "total": 12
+    },
+    {
+      "mutant": "m_stale_search",
+      "description": "stale search response overwrites the newer query",
+      "killed": true,
+      "failing_scenarios": [
+        "s04_search_generation_guard"
+      ],
+      "passed": 11,
+      "total": 12
+    },
+    {
+      "mutant": "m_new_key_on_retry",
+      "description": "retry generates a new Idempotency-Key",
+      "killed": true,
+      "failing_scenarios": [
+        "s07_idempotent_drop_response",
+        "s08_retry_after_429_503",
+        "s10_restart_resume_and_key_reuse"
+      ],
+      "passed": 9,
+      "total": 12
+    },
+    {
+      "mutant": "m_412_overwrite",
+      "description": "412 overwrites or clears the local draft note",
+      "killed": true,
+      "failing_scenarios": [
+        "s09_conflict_412_preserves_draft"
+      ],
+      "passed": 11,
+      "total": 12
+    },
+    {
+      "mutant": "m_missing_tube_submit",
+      "description": "submits even when expected tubes are missing",
+      "killed": true,
+      "failing_scenarios": [
+        "s06_scan_validation_and_manual_entry",
+        "s10_restart_resume_and_key_reuse"
+      ],
+      "passed": 10,
+      "total": 12
+    },
+    {
+      "mutant": "m_unknown_enum_crash",
+      "description": "unknown status enum crashes list rendering",
+      "killed": true,
+      "failing_scenarios": [
+        "s11_unknown_enum_forward_compat"
+      ],
+      "passed": 11,
+      "total": 12
+    },
+    {
+      "mutant": "m_restart_lose_draft",
+      "description": "restart loses draft / idempotency key / receipt",
+      "killed": true,
+      "failing_scenarios": [
+        "s10_restart_resume_and_key_reuse"
+      ],
+      "passed": 11,
+      "total": 12
+    },
+    {
+      "mutant": "m_hardcoded_rows",
+      "description": "serves hardcoded seed rows instead of server data",
+      "killed": true,
+      "failing_scenarios": [
+        "s02_pagination_cursor_snapshot",
+        "s03_etag_revalidation",
+        "s05_token_single_flight",
+        "s11_unknown_enum_forward_compat",
+        "s12_server_change_not_hardcoded"
+      ],
+      "passed": 7,
+      "total": 12
+    }
+  ]
+}

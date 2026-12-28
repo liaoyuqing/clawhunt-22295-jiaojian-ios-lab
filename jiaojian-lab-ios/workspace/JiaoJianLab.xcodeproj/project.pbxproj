@@ -1,0 +1,523 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CC0000000000000000000001 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000001 /* Models.swift */; };
+		CC0000000000000000000002 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* APIClient.swift */; };
+		CC0000000000000000000003 /* SessionActor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* SessionActor.swift */; };
+		CC0000000000000000000004 /* PickupRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000004 /* PickupRepository.swift */; };
+		CC0000000000000000000005 /* DraftStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* DraftStore.swift */; };
+		CC0000000000000000000006 /* HandoverCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000006 /* HandoverCoordinator.swift */; };
+		CC0000000000000000000007 /* JiaoJianApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000007 /* JiaoJianApp.swift */; };
+		CC0000000000000000000008 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000008 /* AppModel.swift */; };
+		CC0000000000000000000009 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000009 /* ContentView.swift */; };
+		CC0000000000000000000010 /* PickupDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000010 /* PickupDetailView.swift */; };
+		CC0000000000000000000011 /* ScanSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000011 /* ScanSheet.swift */; };
+		CC0000000000000000000012 /* ReceiptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000012 /* ReceiptView.swift */; };
+		CC0000000000000000000013 /* seeds.json in Resources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000013 /* seeds.json */; };
+		CC0000000000000000000015 /* JiaoJianKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000015 /* JiaoJianKitTests.swift */; };
+		CC0000000000000000000016 /* JiaoJianUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000016 /* JiaoJianUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AA0000000000000000000072 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000020;
+			remoteInfo = JiaoJianLab;
+		};
+		AA0000000000000000000073 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000020;
+			remoteInfo = JiaoJianLab;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		BB0000000000000000000001 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Models.swift"; path = "JiaoJianKit/Sources/JiaoJianKit/Models.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000002 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "APIClient.swift"; path = "JiaoJianKit/Sources/JiaoJianKit/APIClient.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000003 /* SessionActor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionActor.swift"; path = "JiaoJianKit/Sources/JiaoJianKit/SessionActor.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000004 /* PickupRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PickupRepository.swift"; path = "JiaoJianKit/Sources/JiaoJianKit/PickupRepository.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000005 /* DraftStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DraftStore.swift"; path = "JiaoJianKit/Sources/JiaoJianKit/DraftStore.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000006 /* HandoverCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HandoverCoordinator.swift"; path = "JiaoJianKit/Sources/JiaoJianKit/HandoverCoordinator.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000007 /* JiaoJianApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JiaoJianApp.swift"; path = "JiaoJianApp/JiaoJianApp.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000008 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppModel.swift"; path = "JiaoJianApp/AppModel.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000009 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContentView.swift"; path = "JiaoJianApp/ContentView.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000010 /* PickupDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PickupDetailView.swift"; path = "JiaoJianApp/PickupDetailView.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000011 /* ScanSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScanSheet.swift"; path = "JiaoJianApp/ScanSheet.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000012 /* ReceiptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReceiptView.swift"; path = "JiaoJianApp/ReceiptView.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000013 /* seeds.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "seeds.json"; path = "JiaoJianApp/seeds.json"; sourceTree = "<group>"; };
+		BB0000000000000000000014 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "JiaoJianApp/Info.plist"; sourceTree = "<group>"; };
+		BB0000000000000000000015 /* JiaoJianKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JiaoJianKitTests.swift"; path = "../verifier/ios/JiaoJianKitTests.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000016 /* JiaoJianUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JiaoJianUITests.swift"; path = "../verifier/ios/JiaoJianUITests.swift"; sourceTree = "<group>"; };
+		BB0000000000000000000030 /* JiaoJianLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "JiaoJianLab.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000000000000000000031 /* JiaoJianLabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "JiaoJianLabTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000000000000000000032 /* JiaoJianLabUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "JiaoJianLabUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA0000000000000000000063 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000064 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000065 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA0000000000000000000010 /* Main Group */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000011 /* Sources */,
+				AA0000000000000000000012 /* Tests */,
+				AA0000000000000000000013 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000011 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000007 /* JiaoJianApp.swift */,
+				BB0000000000000000000008 /* AppModel.swift */,
+				BB0000000000000000000009 /* ContentView.swift */,
+				BB0000000000000000000010 /* PickupDetailView.swift */,
+				BB0000000000000000000011 /* ScanSheet.swift */,
+				BB0000000000000000000012 /* ReceiptView.swift */,
+				BB0000000000000000000001 /* Models.swift */,
+				BB0000000000000000000002 /* APIClient.swift */,
+				BB0000000000000000000003 /* SessionActor.swift */,
+				BB0000000000000000000004 /* PickupRepository.swift */,
+				BB0000000000000000000005 /* DraftStore.swift */,
+				BB0000000000000000000006 /* HandoverCoordinator.swift */,
+				BB0000000000000000000013 /* seeds.json */,
+				BB0000000000000000000014 /* Info.plist */,
+			);
+			name = "Sources";
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000012 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000015 /* JiaoJianKitTests.swift */,
+				BB0000000000000000000016 /* JiaoJianUITests.swift */,
+			);
+			name = "Tests";
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000013 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000030 /* JiaoJianLab.app */,
+				BB0000000000000000000031 /* JiaoJianLabTests.xctest */,
+				BB0000000000000000000032 /* JiaoJianLabUITests.xctest */,
+			);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA0000000000000000000020 /* JiaoJianLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000041 /* Build configuration list for PBXNativeTarget "JiaoJianLab" */;
+			buildPhases = (
+				AA0000000000000000000060 /* Sources */,
+				AA0000000000000000000063 /* Frameworks */,
+				AA0000000000000000000066 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "JiaoJianLab";
+			productName = "JiaoJianLab";
+			productReference = BB0000000000000000000030 /* JiaoJianLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA0000000000000000000021 /* JiaoJianLabTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000042 /* Build configuration list for PBXNativeTarget "JiaoJianLabTests" */;
+			buildPhases = (
+				AA0000000000000000000061 /* Sources */,
+				AA0000000000000000000064 /* Frameworks */,
+				AA0000000000000000000067 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA0000000000000000000070 /* PBXTargetDependency */,
+			);
+			name = "JiaoJianLabTests";
+			productName = "JiaoJianLabTests";
+			productReference = BB0000000000000000000031 /* JiaoJianLabTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		AA0000000000000000000022 /* JiaoJianLabUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000043 /* Build configuration list for PBXNativeTarget "JiaoJianLabUITests" */;
+			buildPhases = (
+				AA0000000000000000000062 /* Sources */,
+				AA0000000000000000000065 /* Frameworks */,
+				AA0000000000000000000068 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA0000000000000000000071 /* PBXTargetDependency */,
+			);
+			name = "JiaoJianLabUITests";
+			productName = "JiaoJianLabUITests";
+			productReference = BB0000000000000000000032 /* JiaoJianLabUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					AA0000000000000000000020 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					AA0000000000000000000021 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = AA0000000000000000000020;
+					};
+					AA0000000000000000000022 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = AA0000000000000000000020;
+					};
+				};
+			};
+			buildConfigurationList = AA0000000000000000000040 /* Build configuration list for PBXProject "JiaoJianLab" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA0000000000000000000010 /* Main Group */;
+			productRefGroup = AA0000000000000000000013 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA0000000000000000000020 /* JiaoJianLab */,
+				AA0000000000000000000021 /* JiaoJianLabTests */,
+				AA0000000000000000000022 /* JiaoJianLabUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA0000000000000000000066 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC0000000000000000000013 /* seeds.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000067 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000068 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA0000000000000000000060 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC0000000000000000000007 /* JiaoJianApp.swift in Sources */,
+				CC0000000000000000000008 /* AppModel.swift in Sources */,
+				CC0000000000000000000009 /* ContentView.swift in Sources */,
+				CC0000000000000000000010 /* PickupDetailView.swift in Sources */,
+				CC0000000000000000000011 /* ScanSheet.swift in Sources */,
+				CC0000000000000000000012 /* ReceiptView.swift in Sources */,
+				CC0000000000000000000001 /* Models.swift in Sources */,
+				CC0000000000000000000002 /* APIClient.swift in Sources */,
+				CC0000000000000000000003 /* SessionActor.swift in Sources */,
+				CC0000000000000000000004 /* PickupRepository.swift in Sources */,
+				CC0000000000000000000005 /* DraftStore.swift in Sources */,
+				CC0000000000000000000006 /* HandoverCoordinator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000061 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC0000000000000000000015 /* JiaoJianKitTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000062 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC0000000000000000000016 /* JiaoJianUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA0000000000000000000070 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000020 /* JiaoJianLab */;
+			targetProxy = AA0000000000000000000072 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000071 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000020 /* JiaoJianLab */;
+			targetProxy = AA0000000000000000000073 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AA0000000000000000000050 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000051 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA0000000000000000000052 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "JiaoJianApp/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.jiaojianlab.app";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA0000000000000000000053 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "JiaoJianApp/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.jiaojianlab.app";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AA0000000000000000000054 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.jiaojianlab.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JiaoJianLab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JiaoJianLab";
+			};
+			name = Debug;
+		};
+		AA0000000000000000000055 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.jiaojianlab.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JiaoJianLab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JiaoJianLab";
+			};
+			name = Release;
+		};
+		AA0000000000000000000056 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.jiaojianlab.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = JiaoJianLab;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000057 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.jiaojianlab.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = JiaoJianLab;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA0000000000000000000040 /* Build configuration list for PBXProject "JiaoJianLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000050 /* Debug */,
+				AA0000000000000000000051 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000041 /* Build configuration list for PBXNativeTarget "JiaoJianLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000052 /* Debug */,
+				AA0000000000000000000053 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000042 /* Build configuration list for PBXNativeTarget "JiaoJianLabTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000054 /* Debug */,
+				AA0000000000000000000055 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000043 /* Build configuration list for PBXNativeTarget "JiaoJianLabUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000056 /* Debug */,
+				AA0000000000000000000057 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA0000000000000000000001 /* Project object */;
+}

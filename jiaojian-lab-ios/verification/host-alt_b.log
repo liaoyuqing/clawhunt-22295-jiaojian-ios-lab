@@ -1,0 +1,13 @@
+PASS s01_seed_contract (0.228s)
+PASS s02_pagination_cursor_snapshot (0.331s)
+PASS s03_etag_revalidation (0.361s)
+PASS s04_search_generation_guard (0.868s)
+PASS s05_token_single_flight (0.770s)
+PASS s06_scan_validation_and_manual_entry (0.213s)
+PASS s07_idempotent_drop_response (0.251s)
+PASS s08_retry_after_429_503 (1.488s)
+PASS s09_conflict_412_preserves_draft (0.299s)
+PASS s10_restart_resume_and_key_reuse (1.059s)
+PASS s11_unknown_enum_forward_compat (0.165s)
+PASS s12_server_change_not_hardcoded (0.205s)
+VERIFIER_OK 12/12 client=clients.alt_b_client

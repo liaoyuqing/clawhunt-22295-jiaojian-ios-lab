@@ -1,0 +1,292 @@
+openapi: 3.0.3
+info:
+  title: JiaoJian lab mock API
+  version: 1.0.0
+  description: |
+    Contract for the fictional 岚汀临检协作网 handover desk used by the
+    SwiftUI lab. All data is synthetic (seed 13282). This is a teaching mock,
+    not a clinical system. The mock also exposes /_admin/* endpoints for the
+    harness (fault injection, reset, state and request log); the app must
+    never call those.
+servers:
+  - url: http://127.0.0.1:8137
+    description: local loopback mock (default port)
+security:
+  - bearerAuth: []
+paths:
+  /v1/session/refresh:
+    post:
+      summary: Rotate the refresh code and issue a short-lived access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh_code]
+              properties:
+                refresh_code: {type: string}
+      responses:
+        "200":
+          description: New token and rotated refresh code. Every previous token is invalidated.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, refresh_code, expires_in_ms]
+                properties:
+                  token: {type: string}
+                  refresh_code: {type: string, description: Persist before the next refresh.}
+                  expires_in_ms: {type: integer}
+                  token_type: {type: string, enum: [Bearer]}
+        "401":
+          description: The refresh code is missing, rotated or already used (refresh_code_invalid).
+          content: {$ref: "#/components/responses/Error"}
+  /v1/pickups:
+    get:
+      summary: Cursor-paginated pickup list with ETag revalidation
+      parameters:
+        - {name: site, in: query, schema: {type: string}, description: "Filter by site_id"}
+        - {name: q, in: query, schema: {type: string}, description: "Case-insensitive substring over id, requester_code, site_name, status, tech_name, note"}
+        - {name: cursor, in: query, schema: {type: string}, description: "Opaque cursor from next_cursor. Cursors are sealed and bound to a server-side snapshot."}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 20, default: 10}}
+        - {name: If-None-Match, in: header, schema: {type: string}}
+      responses:
+        "200":
+          description: Page of pickups. A new snapshot is created for a first-page query; later pages continue that snapshot, so inserts or deletes after page one do not shift rows.
+          headers:
+            ETag: {schema: {type: string}, description: 'Quoted entity tag, e.g. "jj-0123456789abcdef"'}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ListResponse"}
+        "304":
+          description: If-None-Match matched the current page entity tag.
+          headers:
+            ETag: {schema: {type: string}}
+        "401": {$ref: "#/components/responses/Error"}
+        "410":
+          description: Cursor unknown or server restarted (bad_cursor).
+          content: {$ref: "#/components/responses/Error"}
+  /v1/pickups/{pickup_id}:
+    parameters:
+      - {name: pickup_id, in: path, required: true, schema: {type: string}}
+    get:
+      summary: Fresh pickup detail
+      responses:
+        "200":
+          description: Pickup envelope
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pickup: {$ref: "#/components/schemas/Pickup"}
+        "404": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+    patch:
+      summary: Update the note with optimistic concurrency
+      parameters:
+        - {name: If-Match, in: header, required: true, schema: {type: string}, description: 'Quoted current pickup version, e.g. "3"'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note: {type: string, maxLength: 500}
+      responses:
+        "200":
+          description: Updated pickup (version incremented). Body {pickup}.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pickup: {$ref: "#/components/schemas/Pickup"}
+        "412":
+          description: Version mismatch. Body carries current for the diff UI; the draft must be preserved locally.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: {type: string, enum: [precondition_failed]}
+                  expected_version: {type: string}
+                  current: {$ref: "#/components/schemas/Pickup"}
+        "428": {$ref: "#/components/responses/Error"}
+  /v1/handovers:
+    post:
+      summary: Create a handover receipt (idempotent)
+      parameters:
+        - {name: Idempotency-Key, in: header, required: true, schema: {type: string, maxLength: 128}, description: Persist before the first attempt and reuse on every retry and after a relaunch.}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/HandoverRequest"}
+      responses:
+        "201":
+          description: Receipt created; pickup becomes handed_over and its version increments.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  receipt: {$ref: "#/components/schemas/Receipt"}
+        "200":
+          description: Same Idempotency-Key and same canonical payload as an earlier create. Returns the original receipt with header Idempotent-Replay true.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  receipt: {$ref: "#/components/schemas/Receipt"}
+        "409":
+          description: idempotency_conflict (same key, different payload) or pickup_not_open (current included).
+          content: {$ref: "#/components/responses/Error"}
+        "412":
+          description: expected_version mismatch; current included.
+          content: {$ref: "#/components/responses/Error"}
+        "422":
+          description: tube_set_mismatch. Unseen expected tubes are listed in missing; extra tubes must each be listed in exceptions with a non-empty reason, otherwise they appear in unexplained.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: {type: string}
+                  missing: {type: array, items: {type: string}}
+                  unexpected: {type: array, items: {type: string}}
+                  unexplained: {type: array, items: {type: string}}
+                  current: {$ref: "#/components/schemas/Pickup"}
+        "429":
+          description: Injected or real rate limit. Honor Retry-After seconds before retrying with the same key.
+          headers:
+            Retry-After: {schema: {type: integer, description: Seconds}}
+        "503":
+          description: Injected or real unavailable service. Retry with the same key.
+          headers:
+            Retry-After: {schema: {type: integer, description: Seconds}}
+  /_admin/health:
+    get:
+      summary: Harness health (admin)
+      security: []
+  /_admin/reset:
+    post:
+      summary: Reload seed, clear tokens, receipts, faults and request log (admin)
+      security: []
+  /_admin/config:
+    post:
+      summary: Set token_ttl_ms, expire_tokens or refresh_code (admin)
+      security: []
+  /_admin/state:
+    get:
+      summary: Current pickups, receipts, faults and epoch (admin)
+      security: []
+    post:
+      summary: Admin mutations - set_status, set_version, patch_pickup, bump_version, add_pickup, remove_pickup (admin)
+      security: []
+  /_admin/faults:
+    post:
+      summary: Inject one-shot rules - delay, status, drop_response, mutate_after (admin)
+      security: []
+  /_admin/log:
+    get:
+      summary: JSON request log for the oracle (admin)
+      security: []
+  /_admin/expire:
+    post:
+      summary: Invalidate all access tokens (admin)
+      security: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  responses:
+    Error:
+      description: Error envelope
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+  schemas:
+    Error:
+      type: object
+      properties:
+        error: {type: string}
+        message: {type: string}
+    Pickup:
+      type: object
+      required: [id, site_id, site_name, tech_id, tech_name, scheduled_slot, requester_code, specimen_kind, tube_codes, tube_count, status, version, note, updated_at]
+      properties:
+        id: {type: string, example: PK-0001}
+        site_id: {type: string}
+        site_name: {type: string}
+        tech_id: {type: string}
+        tech_name: {type: string}
+        scheduled_slot: {type: string}
+        requester_code: {type: string}
+        specimen_kind: {type: string}
+        tube_codes:
+          type: array
+          items: {type: string}
+        tube_count: {type: integer}
+        status:
+          type: string
+          description: Known open values are pending and collected; handed_over is terminal. Any other string is a forward-compatible unknown status and must render read-only.
+        version: {type: integer}
+        note: {type: string}
+        updated_at: {type: string}
+    ListResponse:
+      type: object
+      required: [items, next_cursor, snapshot_total]
+      properties:
+        items:
+          type: array
+          items: {$ref: "#/components/schemas/Pickup"}
+        next_cursor: {type: string, nullable: true}
+        snapshot_total: {type: integer}
+        query_echo:
+          type: object
+          properties:
+            site: {type: string, nullable: true}
+            q: {type: string, nullable: true}
+    HandoverRequest:
+      type: object
+      required: [pickup_id, tube_codes]
+      properties:
+        pickup_id: {type: string}
+        tube_codes:
+          type: array
+          items: {type: string}
+          description: Scanned tubes, deduplicated. Must contain every expected tube exactly once.
+        exceptions:
+          type: array
+          description: Extra tubes scanned by mistake; each needs a non-empty reason.
+          items:
+            type: object
+            required: [tube_code, reason]
+            properties:
+              tube_code: {type: string}
+              reason: {type: string}
+        note: {type: string, maxLength: 500}
+        expected_version: {type: integer, nullable: true, description: Pickup version the draft was based on. Copied from the draft that first used this Idempotency-Key.}
+    Receipt:
+      type: object
+      required: [receipt_id, pickup_id, tube_codes, exceptions, note, accepted_at, pickup_version]
+      properties:
+        receipt_id: {type: string, example: RCPT-0001}
+        pickup_id: {type: string}
+        tube_codes: {type: array, items: {type: string}}
+        exceptions:
+          type: array
+          items:
+            type: object
+            properties:
+              tube_code: {type: string}
+              reason: {type: string}
+        note: {type: string}
+        accepted_at: {type: string}
+        pickup_version: {type: integer}

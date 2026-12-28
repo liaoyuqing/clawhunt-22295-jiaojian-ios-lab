@@ -1,0 +1,1250 @@
+{
+  "meta": {
+    "generator": "tools/gen_seed.py",
+    "notice": "全部为合成教学数据；机构、人员、取样项、管码与备注均属虚构。",
+    "seed": 13282,
+    "total_pickups": 64,
+    "total_sites": 4,
+    "total_technicians": 3
+  },
+  "pickups": [
+    {
+      "id": "PK-0001",
+      "note": "",
+      "requester_code": "RQ-0001",
+      "scheduled_slot": "2026-12-29T08:07:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-Q-001-A",
+        "TG-Q-001-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0002",
+      "note": "",
+      "requester_code": "RQ-0002",
+      "scheduled_slot": "2026-12-29T08:14:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-L-002-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0003",
+      "note": "",
+      "requester_code": "RQ-0003",
+      "scheduled_slot": "2026-12-29T08:21:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-W-003-A",
+        "TG-W-003-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0004",
+      "note": "",
+      "requester_code": "RQ-0004",
+      "scheduled_slot": "2026-12-29T08:28:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-H-004-A",
+        "TG-H-004-B",
+        "TG-H-004-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0005",
+      "note": "",
+      "requester_code": "RQ-0005",
+      "scheduled_slot": "2026-12-29T08:35:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-Q-005-A",
+        "TG-Q-005-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0006",
+      "note": "",
+      "requester_code": "RQ-0006",
+      "scheduled_slot": "2026-12-29T08:42:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-L-006-A",
+        "TG-L-006-B",
+        "TG-L-006-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0007",
+      "note": "",
+      "requester_code": "RQ-0007",
+      "scheduled_slot": "2026-12-29T08:49:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-W-007-A",
+        "TG-W-007-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0008",
+      "note": "",
+      "requester_code": "RQ-0008",
+      "scheduled_slot": "2026-12-29T08:56:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-H-008-A",
+        "TG-H-008-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0009",
+      "note": "",
+      "requester_code": "RQ-0009",
+      "scheduled_slot": "2026-12-29T08:03:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-Q-009-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0010",
+      "note": "",
+      "requester_code": "RQ-0010",
+      "scheduled_slot": "2026-12-29T08:10:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-L-010-A",
+        "TG-L-010-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0011",
+      "note": "",
+      "requester_code": "RQ-0011",
+      "scheduled_slot": "2026-12-29T09:17:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "collected",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-W-011-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0012",
+      "note": "",
+      "requester_code": "RQ-0012",
+      "scheduled_slot": "2026-12-29T09:24:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-H-012-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0013",
+      "note": "条码第二段有污渍，手工补录。",
+      "requester_code": "RQ-0013",
+      "scheduled_slot": "2026-12-29T09:31:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-Q-013-A",
+        "TG-Q-013-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0014",
+      "note": "",
+      "requester_code": "RQ-0014",
+      "scheduled_slot": "2026-12-29T09:38:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-L-014-A",
+        "TG-L-014-B",
+        "TG-L-014-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0015",
+      "note": "",
+      "requester_code": "RQ-0015",
+      "scheduled_slot": "2026-12-29T09:45:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-W-015-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0016",
+      "note": "",
+      "requester_code": "RQ-0016",
+      "scheduled_slot": "2026-12-29T09:52:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-H-016-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0017",
+      "note": "",
+      "requester_code": "RQ-0017",
+      "scheduled_slot": "2026-12-29T09:59:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-Q-017-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0018",
+      "note": "",
+      "requester_code": "RQ-0018",
+      "scheduled_slot": "2026-12-29T09:06:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-L-018-A",
+        "TG-L-018-B",
+        "TG-L-018-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0019",
+      "note": "种子初始化：已生成回执（合成）。",
+      "requester_code": "RQ-0019",
+      "scheduled_slot": "2026-12-29T09:13:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "handed_over",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-W-019-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 2
+    },
+    {
+      "id": "PK-0020",
+      "note": "",
+      "requester_code": "RQ-0020",
+      "scheduled_slot": "2026-12-29T09:20:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-H-020-A",
+        "TG-H-020-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0021",
+      "note": "",
+      "requester_code": "RQ-0021",
+      "scheduled_slot": "2026-12-29T10:27:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-Q-021-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0022",
+      "note": "",
+      "requester_code": "RQ-0022",
+      "scheduled_slot": "2026-12-29T10:34:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "collected",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-L-022-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0023",
+      "note": "",
+      "requester_code": "RQ-0023",
+      "scheduled_slot": "2026-12-29T10:41:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-W-023-A",
+        "TG-W-023-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0024",
+      "note": "",
+      "requester_code": "RQ-0024",
+      "scheduled_slot": "2026-12-29T10:48:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-H-024-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0025",
+      "note": "",
+      "requester_code": "RQ-0025",
+      "scheduled_slot": "2026-12-29T10:55:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-Q-025-A",
+        "TG-Q-025-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0026",
+      "note": "送检单随箱，缺一张说明单。",
+      "requester_code": "RQ-0026",
+      "scheduled_slot": "2026-12-29T10:02:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-L-026-A",
+        "TG-L-026-B",
+        "TG-L-026-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0027",
+      "note": "",
+      "requester_code": "RQ-0027",
+      "scheduled_slot": "2026-12-29T10:09:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-W-027-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0028",
+      "note": "",
+      "requester_code": "RQ-0028",
+      "scheduled_slot": "2026-12-29T10:16:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-H-028-A",
+        "TG-H-028-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0029",
+      "note": "",
+      "requester_code": "RQ-0029",
+      "scheduled_slot": "2026-12-29T10:23:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-Q-029-A",
+        "TG-Q-029-B",
+        "TG-Q-029-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0030",
+      "note": "",
+      "requester_code": "RQ-0030",
+      "scheduled_slot": "2026-12-29T10:30:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-L-030-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0031",
+      "note": "",
+      "requester_code": "RQ-0031",
+      "scheduled_slot": "2026-12-29T11:37:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-W-031-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0032",
+      "note": "",
+      "requester_code": "RQ-0032",
+      "scheduled_slot": "2026-12-29T11:44:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-H-032-A",
+        "TG-H-032-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0033",
+      "note": "",
+      "requester_code": "RQ-0033",
+      "scheduled_slot": "2026-12-29T11:51:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "collected",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-Q-033-A",
+        "TG-Q-033-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0034",
+      "note": "",
+      "requester_code": "RQ-0034",
+      "scheduled_slot": "2026-12-29T11:58:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-L-034-A",
+        "TG-L-034-B",
+        "TG-L-034-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0035",
+      "note": "",
+      "requester_code": "RQ-0035",
+      "scheduled_slot": "2026-12-29T11:05:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-W-035-A",
+        "TG-W-035-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0036",
+      "note": "",
+      "requester_code": "RQ-0036",
+      "scheduled_slot": "2026-12-29T11:12:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-H-036-A",
+        "TG-H-036-B",
+        "TG-H-036-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0037",
+      "note": "",
+      "requester_code": "RQ-0037",
+      "scheduled_slot": "2026-12-29T11:19:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-Q-037-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0038",
+      "note": "种子初始化：已生成回执（合成）。",
+      "requester_code": "RQ-0038",
+      "scheduled_slot": "2026-12-29T11:26:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "handed_over",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-L-038-A",
+        "TG-L-038-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 2
+    },
+    {
+      "id": "PK-0039",
+      "note": "条码第二段有污渍，手工补录。",
+      "requester_code": "RQ-0039",
+      "scheduled_slot": "2026-12-29T11:33:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-W-039-A",
+        "TG-W-039-B",
+        "TG-W-039-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0040",
+      "note": "",
+      "requester_code": "RQ-0040",
+      "scheduled_slot": "2026-12-29T11:40:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-H-040-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0041",
+      "note": "",
+      "requester_code": "RQ-0041",
+      "scheduled_slot": "2026-12-29T12:47:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-Q-041-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0042",
+      "note": "",
+      "requester_code": "RQ-0042",
+      "scheduled_slot": "2026-12-29T12:54:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-L-042-A",
+        "TG-L-042-B",
+        "TG-L-042-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0043",
+      "note": "",
+      "requester_code": "RQ-0043",
+      "scheduled_slot": "2026-12-29T12:01:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-W-043-A",
+        "TG-W-043-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0044",
+      "note": "",
+      "requester_code": "RQ-0044",
+      "scheduled_slot": "2026-12-29T12:08:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "collected",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-H-044-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0045",
+      "note": "",
+      "requester_code": "RQ-0045",
+      "scheduled_slot": "2026-12-29T12:15:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-Q-045-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0046",
+      "note": "",
+      "requester_code": "RQ-0046",
+      "scheduled_slot": "2026-12-29T12:22:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-L-046-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0047",
+      "note": "",
+      "requester_code": "RQ-0047",
+      "scheduled_slot": "2026-12-29T12:29:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-W-047-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0048",
+      "note": "",
+      "requester_code": "RQ-0048",
+      "scheduled_slot": "2026-12-29T12:36:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-H-048-A",
+        "TG-H-048-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0049",
+      "note": "",
+      "requester_code": "RQ-0049",
+      "scheduled_slot": "2026-12-29T12:43:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-Q-049-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0050",
+      "note": "",
+      "requester_code": "RQ-0050",
+      "scheduled_slot": "2026-12-29T12:50:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-L-050-A",
+        "TG-L-050-B",
+        "TG-L-050-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0051",
+      "note": "",
+      "requester_code": "RQ-0051",
+      "scheduled_slot": "2026-12-29T13:57:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-W-051-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0052",
+      "note": "送检单随箱，缺一张说明单。",
+      "requester_code": "RQ-0052",
+      "scheduled_slot": "2026-12-29T13:04:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-H-052-A",
+        "TG-H-052-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0053",
+      "note": "",
+      "requester_code": "RQ-0053",
+      "scheduled_slot": "2026-12-29T13:11:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-Q-053-A",
+        "TG-Q-053-B",
+        "TG-Q-053-C"
+      ],
+      "tube_count": 3,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0054",
+      "note": "",
+      "requester_code": "RQ-0054",
+      "scheduled_slot": "2026-12-29T13:18:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-L-054-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0055",
+      "note": "",
+      "requester_code": "RQ-0055",
+      "scheduled_slot": "2026-12-29T13:25:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "collected",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-W-055-A",
+        "TG-W-055-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0056",
+      "note": "",
+      "requester_code": "RQ-0056",
+      "scheduled_slot": "2026-12-29T13:32:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-H-056-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0057",
+      "note": "种子初始化：已生成回执（合成）。",
+      "requester_code": "RQ-0057",
+      "scheduled_slot": "2026-12-29T13:39:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "handed_over",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-Q-057-A",
+        "TG-Q-057-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 2
+    },
+    {
+      "id": "PK-0058",
+      "note": "",
+      "requester_code": "RQ-0058",
+      "scheduled_slot": "2026-12-29T13:46:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-L-058-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0059",
+      "note": "",
+      "requester_code": "RQ-0059",
+      "scheduled_slot": "2026-12-29T13:53:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-W-059-A",
+        "TG-W-059-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0060",
+      "note": "",
+      "requester_code": "RQ-0060",
+      "scheduled_slot": "2026-12-29T13:00:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-H-060-A",
+        "TG-H-060-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0061",
+      "note": "",
+      "requester_code": "RQ-0061",
+      "scheduled_slot": "2026-12-29T14:07:00+08:00",
+      "site_id": "SITE-Q",
+      "site_name": "青杉社区采样点",
+      "specimen_kind": "鼻拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-Q-061-A",
+        "TG-Q-061-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0062",
+      "note": "",
+      "requester_code": "RQ-0062",
+      "scheduled_slot": "2026-12-29T14:14:00+08:00",
+      "site_id": "SITE-L",
+      "site_name": "柳湾社区采样点",
+      "specimen_kind": "咽拭子-模拟",
+      "status": "pending",
+      "tech_id": "TECH-02",
+      "tech_name": "接样员乙",
+      "tube_codes": [
+        "TG-L-062-A",
+        "TG-L-062-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0063",
+      "note": "",
+      "requester_code": "RQ-0063",
+      "scheduled_slot": "2026-12-29T14:21:00+08:00",
+      "site_id": "SITE-W",
+      "site_name": "梧里社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-03",
+      "tech_name": "接样员丙",
+      "tube_codes": [
+        "TG-W-063-A"
+      ],
+      "tube_count": 1,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    },
+    {
+      "id": "PK-0064",
+      "note": "",
+      "requester_code": "RQ-0064",
+      "scheduled_slot": "2026-12-29T14:28:00+08:00",
+      "site_id": "SITE-H",
+      "site_name": "荷汀社区采样点",
+      "specimen_kind": "唾液-模拟",
+      "status": "pending",
+      "tech_id": "TECH-01",
+      "tech_name": "接样员甲",
+      "tube_codes": [
+        "TG-H-064-A",
+        "TG-H-064-B"
+      ],
+      "tube_count": 2,
+      "updated_at": "2026-12-29T07:00:00+08:00",
+      "version": 1
+    }
+  ],
+  "session": {
+    "bootstrap_refresh_code": "REF-13282-BOOT",
+    "realm": "jiaojian-lab",
+    "token_ttl_ms": 60000
+  },
+  "sites": [
+    {
+      "id": "SITE-Q",
+      "name": "青杉社区采样点"
+    },
+    {
+      "id": "SITE-L",
+      "name": "柳湾社区采样点"
+    },
+    {
+      "id": "SITE-W",
+      "name": "梧里社区采样点"
+    },
+    {
+      "id": "SITE-H",
+      "name": "荷汀社区采样点"
+    }
+  ],
+  "technicians": [
+    {
+      "id": "TECH-01",
+      "name": "接样员甲"
+    },
+    {
+      "id": "TECH-02",
+      "name": "接样员乙"
+    },
+    {
+      "id": "TECH-03",
+      "name": "接样员丙"
+    }
+  ]
+}

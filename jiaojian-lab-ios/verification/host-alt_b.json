@@ -1,0 +1,232 @@
+{
+  "client": "clients.alt_b_client",
+  "summary": "VERIFIER_OK",
+  "passed": 12,
+  "total": 12,
+  "scenarios": [
+    {
+      "name": "s01_seed_contract",
+      "ok": true,
+      "seconds": 0.228,
+      "facts": {
+        "pickups": 64,
+        "tubes": 113,
+        "sites": 4,
+        "technicians": 3,
+        "status_counts": {
+          "pending": 56,
+          "collected": 5,
+          "handed_over": 3
+        },
+        "seed_sha256": "c516456895ad4a061d5900b5500b96b8ea17830c749d7645d8a9fdf8d1bdd5be"
+      },
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC5"
+      ]
+    },
+    {
+      "name": "s02_pagination_cursor_snapshot",
+      "ok": true,
+      "seconds": 0.331,
+      "facts": {
+        "first_call_rows": 63,
+        "second_call_rows": 64,
+        "cursor_requests": 12,
+        "inserted": "PK-0000",
+        "removed_mid_pagination": "PK-0030"
+      },
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ]
+    },
+    {
+      "name": "s03_etag_revalidation",
+      "ok": true,
+      "seconds": 0.361,
+      "facts": {
+        "conditional_requests": 7,
+        "not_modified": 7,
+        "invalidated_by": "PK-0001 version 2"
+      },
+      "acceptance": [
+        "AC1",
+        "AC3"
+      ]
+    },
+    {
+      "name": "s04_search_generation_guard",
+      "ok": true,
+      "seconds": 0.868,
+      "facts": {
+        "visible_ids": [
+          "PK-0050",
+          "PK-0051",
+          "PK-0052",
+          "PK-0053",
+          "PK-0054",
+          "PK-0055",
+          "PK-0056",
+          "PK-0057",
+          "PK-0058",
+          "PK-0059"
+        ],
+        "goal_query": "PK-005"
+      },
+      "acceptance": [
+        "AC1",
+        "AC3",
+        "AC4"
+      ]
+    },
+    {
+      "name": "s05_token_single_flight",
+      "ok": true,
+      "seconds": 0.77,
+      "facts": {
+        "workers": 8,
+        "refresh_attempts": 1,
+        "refresh_ok": 1,
+        "refresh_rejected": 0,
+        "rejected_token_responses": 2
+      },
+      "acceptance": [
+        "AC1",
+        "AC3"
+      ]
+    },
+    {
+      "name": "s06_scan_validation_and_manual_entry",
+      "ok": true,
+      "seconds": 0.213,
+      "facts": {
+        "pickup": "PK-0001",
+        "tubes": [
+          "TG-Q-001-A",
+          "TG-Q-001-B"
+        ],
+        "exception": "TG-X-999",
+        "handover_posts": 1,
+        "receipt": "RCPT-0001"
+      },
+      "acceptance": [
+        "AC1",
+        "AC3"
+      ]
+    },
+    {
+      "name": "s07_idempotent_drop_response",
+      "ok": true,
+      "seconds": 0.251,
+      "facts": {
+        "pickup": "PK-0001",
+        "handover_posts": 2,
+        "receipt": "RCPT-0001",
+        "same_key": true
+      },
+      "acceptance": [
+        "AC1",
+        "AC3"
+      ]
+    },
+    {
+      "name": "s08_retry_after_429_503",
+      "ok": true,
+      "seconds": 1.488,
+      "facts": {
+        "pickup": "PK-0001",
+        "attempt_statuses": [
+          429,
+          503,
+          201
+        ],
+        "retry_after_honored": true
+      },
+      "acceptance": [
+        "AC1",
+        "AC3"
+      ]
+    },
+    {
+      "name": "s09_conflict_412_preserves_draft",
+      "ok": true,
+      "seconds": 0.299,
+      "facts": {
+        "pickup": "PK-0001",
+        "patch_statuses": [
+          412,
+          200
+        ],
+        "draft_preserved": true,
+        "versions": [
+          1,
+          2,
+          3
+        ]
+      },
+      "acceptance": [
+        "AC1",
+        "AC3"
+      ]
+    },
+    {
+      "name": "s10_restart_resume_and_key_reuse",
+      "ok": true,
+      "seconds": 1.059,
+      "facts": {
+        "pickup": "PK-0001",
+        "attempt_statuses": [
+          201,
+          503,
+          503,
+          200
+        ],
+        "receipts": 1,
+        "same_key_across_restarts": true,
+        "draft_restored": true
+      },
+      "acceptance": [
+        "AC1",
+        "AC3",
+        "AC4"
+      ]
+    },
+    {
+      "name": "s11_unknown_enum_forward_compat",
+      "ok": true,
+      "seconds": 0.165,
+      "facts": {
+        "unknown_pickup": "PK-0001",
+        "rows_returned": 64,
+        "healthy_pickup": "PK-0002",
+        "receipt": "RCPT-0001"
+      },
+      "acceptance": [
+        "AC1",
+        "AC3"
+      ]
+    },
+    {
+      "name": "s12_server_change_not_hardcoded",
+      "ok": true,
+      "seconds": 0.205,
+      "facts": {
+        "rows": 65,
+        "changed_pickup": "PK-0008",
+        "added_pickup": "PK-9001"
+      },
+      "acceptance": [
+        "AC1",
+        "AC3",
+        "AC4"
+      ]
+    }
+  ],
+  "mock_server": {
+    "script": "workspace\\mock-api\\server.py",
+    "seed": "workspace\\mock-api\\data\\seed.json",
+    "python": "3.11.9"
+  }
+}
